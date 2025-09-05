@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP-REPORT</title>
+    <link rel="stylesheet" href="{% static 'feedbackstyle.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #6b3d2e;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 20px auto;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        a:hover {
+            background-color: #5a3326;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px 30px;
+            margin: 20px 0;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .col-25 {
+            flex: 25%;
+            padding: 10px;
+        }
+
+        .col-75 {
+            flex: 75%;
+            padding: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        select, textarea, input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        select {
+            height: 40px;
+        }
+
+        textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        input[type="submit"] {
+            background-color: #6b3d2e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #5a3326;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'admin_report' admin.adminID %}" class="admin-button">Report</a>
+
+    <div class="container">
+        <h1>Submit a Report</h1>
+        <form method="post" action="{% url 'report' admin.adminID %}">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-25">
+                    <label for="Type">Type</label>
+                </div>
+                <div class="col-75">
+                    <select id="type" name="type">
+                        <option value="Database">Database</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-25">
+                    <label for="subject">Subject</label>
+                </div>
+                <div class="col-75">
+                    <textarea id="subject" name="comment" placeholder="Write something..." required></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+    </div>
+</body>
+</html>

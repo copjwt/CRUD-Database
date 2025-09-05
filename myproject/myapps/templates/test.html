@@ -1,0 +1,9 @@
+{{all_user}}
+ <hr>
+{% for user in all_user %}
+<tr>
+    <th>{{user.userID}}</th>
+    <td>{{user.user_first_name}}</td>
+    <td>{{user.user_CVV}}</td>
+</tr>
+{% endfor %}

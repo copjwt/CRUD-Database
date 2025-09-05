@@ -1,0 +1,138 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #000000;
+    color: #fff;
+    overflow-y: hidden;
+}
+
+.booking {
+    display: flex;
+    height: 100vh;
+}
+
+.left-section {
+    width: 30%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0px;
+    text-align: center;
+    color: #fff;
+    margin-top: 40px;
+    margin-bottom: 140px;
+}
+
+.left-section .logo img {
+    width: 160px;
+    height: auto;
+    margin-bottom: 50px;
+    margin-top: 30px;
+}
+
+.left-section h1 {
+    font-size: 65px;
+    font-weight: bold;
+    line-height: 1;
+    text-align: left;
+}
+
+.right-section {
+    width: 70%;
+    background-color: black;
+    padding: 30px 30px 20px 0px;
+    overflow-y: auto;
+    font-size: 40px;
+}
+
+.wordinbookingpage img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.firstred {
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1919;
+    border-radius: 30px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: white;
+}
+
+.firstgreen, .secondgreen, .thirdgreen, .fourthgreen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 20px 5px 40px;
+    /* justify-content: space-around; */
+}
+
+.firstyellow, .secondyellow, .thirdyellow, .fourthyellow {
+    text-align: left;
+    padding: 0px 0px 0px 60px;
+}
+
+.firstblue, .secondblue, .thirdblue, .fourthblue {
+    display: flex;
+    gap: 100px;
+    align-items: center;
+    flex-direction: row;
+    background-color: #140a06;
+    padding: 15px 150px;
+    border-radius: 20px;
+    border-color: white;
+    border-style: solid;
+    border-width: 2px;
+    margin-left: 20px;
+}
+
+.amountyoga, .amountpilates, .amountzamba, .amountboxing {
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.action-btn {
+    background-color: white;
+    border: solid;
+    color: red;
+    padding: 5px 15px;
+    font-size: 40px;
+    font-weight: bold;
+    border-radius: 40px;
+    border-color: black;
+    border-width: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: black;
+    color:red;
+}
+
+/* Back to Main Button */
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.2rem;
+    color: #E50914; /* Bright red for prominence */
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid #E50914; /* Add a border */
+    border-radius: 5px;
+    background-color: transparent;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: #E50914; /* Invert colors on hover */
+    color: #fff;
+    text-decoration: none;
+}

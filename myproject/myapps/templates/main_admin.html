@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {%load static%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Admin</title>
+    <link rel="stylesheet" href="{% static 'adminstyles.css' %}">
+</head>
+<body>
+    <div class="admin-container">
+        <h1 class="admin-title">Admin Panel</h1>
+        <div class="button-grid">
+            <a href="{% url 'admin_class' admin.adminID %}" class="admin-button">Class</a>
+            <a href="{% url 'admin_user' admin.adminID %}" class="admin-button">User</a>
+            <a href="{% url 'admin_feedback' admin.adminID %}" class="admin-button">Feedback</a>
+            <a href="{% url 'admin_report' admin.adminID %}" class="admin-button">Report</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP-ENTRY PASS</title>
+    <link rel="stylesheet" href="{% static 'feedbackstyle.css' %}">
+</head>
+<body class="feedback-page">
+    <a href="{% url 'main' user.userID %}" class="back-link">Back to Main</a>
+    <div class="container">
+        <form method="post" action="{% url 'feedback' user.userID %}">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-25">
+              <label for="type">Type</label>
+            </div>
+            <div class="col-75">
+              <select id="type" name="type">
+                <option value="servicefeedback">Service Feedback</option>
+                <option value="featurerequest">Feature Requests</option>
+                <option value="others">Others</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-25">
+              <label for="subject">Subject</label>
+            </div>
+            <div class="col-75">
+              <textarea id="subject" name="subject" placeholder="Write something.." style="height:200px"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <input type="submit" value="Submit">
+          </div>
+        </form>
+    </div> 
+</body>
+</html>

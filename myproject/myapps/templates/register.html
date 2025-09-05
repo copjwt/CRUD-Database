@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {%load static%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP-SIGN UP</title>
+    <link rel="stylesheet" href="{% static 'registerstyles.css' %}">
+</head>
+<body class="registerpage">
+    
+    <img src="{% static 'images/picforsecondpage.png' %}" alt="Workout Image" class="workout-image">
+    <div class="secondpage">
+        <div class="left-section">
+            <div class="logo">
+                <img src="{% static 'images/logoforsecondpage.png' %}" alt="Fitness Planner Logo">
+                <button class="backbutton" onclick="location.href='/'">&lt;</button>
+            </div>
+            <form action="/register/" method="post" class="register-form">
+
+                {% csrf_token %}
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password">
+
+                <div class="name-section">
+                    <div>
+                        <label for="first-name">First Name:</label>
+                        <input type="text" id="first-name" name="first_name" placeholder="First Name">
+                    </div>
+                    <div>
+                        <label for="last-name">Last Name:</label>
+                        <input type="text" id="last-name" name="last_name" placeholder="Last Name">
+                    </div>
+                </div>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+
+                <label for="birth-date">Birth Date:</label>
+                <input type="date" id="birth-date" name="birth_date">
+
+                <div class="checkbox-section">
+                    <label>
+                        <input type="checkbox" name="terms" class="termchkbox">  I accept T&S
+                    </label>
+                </div>
+                <button type="submit" class="register-button">REGISTER</button>
+                {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+                 {% endif %}
+            </form>
+        </div>
+    </div>
+</body>
+</html>

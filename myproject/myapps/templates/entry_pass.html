@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP-ENTRY PASS</title>
+    <link rel="stylesheet" href="{% static 'entrypassstyles.css' %}">
+</head>
+
+<body>
+    
+    <div class="entrypass">
+        <a href="{% url 'main' user.userID %}" class="back-link">Back to Main</a> <!-- Button moved outside -->
+        <h1>ENTRY PASS</h1>
+        <img src="{{ user.user_QR.url }}" alt="QR Code" class="qr-image">
+    </div>
+    <div class="user">
+        <h1>USER : {{user.user_first_name}}</h1>
+    </div>
+</body>
+</html>

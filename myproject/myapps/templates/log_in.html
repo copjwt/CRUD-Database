@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'loginstyles.css' %}">
+    <title>FP-LOGIN</title>
+</head>
+<body class="forloginpage">
+    <div class="loginleftside">
+        <button class="back-button" onclick="location.href='/'">&lt;</button>
+        <img src="{% static 'images/loginpic.png' %}" alt="loginpic">
+    </div>
+    <div class="loginrightside">
+        <img src="{% static 'images/logologinpage.png' %}" alt="logologinpage" class="logologin">
+        <!-- Only one form tag should be used -->
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div>
+                <label for="Email">Email:</label><br>
+                <input type="email" name="username" id="Email" placeholder="Email" required><br>
+                <label for="Password">Password:</label><br>
+                <input type="password" name="password" id="Password" placeholder="Password" required><br>
+            </div>
+           
+            <button type="submit">Login</button>
+         
+        </form>
+        <a href="{% url 'email_confirm' %}" class="btn btn-danger" style="text-align: center;">Forgot Password</a>
+        <p class="register-message" style="text-align: center; margin-left: 80px;">Don't have an account?</p>
+        <a href="{% url 'register' %}" class="btn btn-danger" style="text-align: center;" >Register</a>
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>

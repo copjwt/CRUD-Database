@@ -1,0 +1,113 @@
+/* Global Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #000; /* Black background */
+  color: #fff; /* White text */
+  margin: 0;
+  padding: 0;
+}
+
+/* Back to Main Link */
+.back-link {
+  font-size: 1.2rem;
+  color: #E50914; /* Red color */
+  text-decoration: none;
+  padding: 20px;
+  display: block;
+  text-align: center;
+}
+
+.back-link:hover {
+  color: #fff;
+  background-color: #E50914; /* Add red hover effect */
+}
+
+/* Container styles */
+.container {
+  border-radius: 8px;
+  background-color: #1C1C1C; /* Dark grey background */
+  padding: 30px;
+  margin: 40px auto;
+  max-width: 700px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Input Styles */
+input[type=text], select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #2A2A2A; /* Dark input background */
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+input[type=text]:focus, textarea:focus, select:focus {
+  border: 1px solid #E50914; /* Add focus red border */
+}
+
+/* Label Styles */
+label {
+  padding: 12px 12px 12px 0;
+  display: inline-block;
+  font-size: 1rem;
+  color: #fff;
+}
+
+/* Submit Button Styles */
+input[type=submit] {
+  background-color: #E50914; /* Red button */
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-top: 20px;
+  width: 100%;
+  transition: 0.3s ease;
+}
+
+input[type=submit]:hover {
+  background-color: #fff;
+  color: #E50914;
+}
+
+/* Row Layout */
+.row {
+  margin-bottom: 15px;
+}
+
+/* Column Layout */
+.col-25 {
+  float: left;
+  width: 25%;
+  margin-top: 6px;
+}
+
+.col-75 {
+  float: left;
+  width: 75%;
+  margin-top: 6px;
+}
+
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Responsive Layout */
+@media screen and (max-width: 600px) {
+  .col-25, .col-75, input[type=submit] {
+      width: 100%;
+      margin-top: 0;
+  }
+
+  .back-link {
+      padding: 10px;
+  }
+}

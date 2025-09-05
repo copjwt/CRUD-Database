@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Feedback Management</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #E0E0E0; /* Light Gray */
+            color: #4A4A4A; /* Dark Text */
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 2.5rem;
+            color: #4A4A4A; /* Dark Heading */
+        }
+
+        /* Back Button */
+        a.back-btn {
+            text-decoration: none;
+            color: white;
+            padding: 10px 20px;
+            background-color: #5D3427; /* Brown for Back button */
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px auto;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        a.back-btn:hover {
+            background-color: #7D4835; /* Lighter Brown on hover */
+        }
+
+        /* Table Styling */
+        table {
+            margin: 20px auto;
+            width: 90%;
+            border-collapse: collapse;
+            background-color: #fff; /* White table background */
+            color: #4A4A4A; /* Text Color */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table thead {
+            background-color: #5D3427; /* Brown for headers */
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #E0E0E0; /* Light Gray Borders */
+        }
+
+        table th {
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: white; /* White text for headers */
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #F7F7F7; /* Alternate light rows */
+        }
+
+        table tbody tr:hover {
+            background-color: #EFEFEF; /* Highlight on hover */
+        }
+
+        /* Edit Button */
+        .edit-btn {
+            color: white;
+            background-color: #7D4835; /* Lighter Brown */
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background-color: #A06B52; /* Light Brown on hover */
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'main_admin' admin.adminID %}" class="back-btn">Back to Admin Panel</a>
+    <h1>All Feedback</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Feedback ID</th>
+                <th>User Name</th>
+                <th>Status</th>
+                <th>Date Submitted</th>
+                <th>Comment</th>
+                <th>Edit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in all_feedback %}
+            <tr>
+                <td>{{ feedback.feedbackID }}</td>
+                <td>{{ feedback.userID.user_first_name }}</td>
+                <td>{{ feedback.feedback_status }}</td>
+                <td>{{ feedback.date_submitted }}</td>
+                <td>{{ feedback.comment }}</td>
+                <td><a href="{% url 'admin_feedback_edit' feedback.feedbackID admin.adminID %}" class="edit-btn">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

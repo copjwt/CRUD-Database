@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP-SIGN UP</title>
+    <link rel="stylesheet" href="{% static 'personalinformationstyles.css' %}">
+</head>
+<body class="registerpage">
+    <img src="{% static 'images/picforsecondpage.png' %}" alt="Workout Image" class="workout-image">
+    <div class="secondpage">
+        <a href="{% url 'main' user.userID %}" class="back-link">Back to Main</a> <!-- Button moved outside -->
+        <div class="left-section">
+            <h1 style="text-align: center; color: brown;">Payment Information</h1>
+            <form class="register-form">
+                <div class="info-group">
+                    <label for="email">Email: {{ user.user_email }}</label>
+                </div>
+                <div class="name-section">
+                    <div>
+                        <label for="first-name">First Name: {{ user.user_first_name }}</label>
+                    </div>
+                    <div>
+                        <label for="last-name">Last Name: {{ user.user_last_name }}</label>
+                    </div>
+                </div>
+                <div class="info-group">
+                    <label for="phone">Phone Number: {{ user.user_telephone }}</label>
+                </div>
+                <div class="info-group">
+                    <label for="dob">Birth Date: {{ user.user_DOB }}</label>
+                </div>
+            </form>
+            <hr class="divider">
+            <div class="subscription-section">
+                <div>
+                    <label for="subscription"  style="text-align: center; color: brown;">Subscription</label>
+                </div>
+                <div>
+                    <label for="subscription">
+                        Subscription Period:
+                        {% if subscription_period %}
+                            {{ subscription_period }} days
+                        {% else %}
+                            No active subscription
+                        {% endif %}
+                    </label>
+                </div>
+                <div>
+                    <label for="subscription">
+                        Start: 
+                        {% if entrypass and entrypass.entrypass_date_start %}
+                            {{ entrypass.entrypass_date_start }}
+                        {% else %}
+                            Not started
+                        {% endif %}
+                    </label>
+                </div>
+                <div>
+                    <label for="subscription">
+                        End: 
+                        {% if entrypass and entrypass.entrypass_date_end %}
+                            {{ entrypass.entrypass_date_end }}
+                        {% else %}
+                            Not set
+                        {% endif %}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #000; /* Black background */
+  color: #fff; /* White text */
+  margin: 0;
+  padding: 0;
+}
+
+/* Back to Main Link */
+.back-link {
+  font-size: 1.2rem;
+  color: #E50914; /* Red color */
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.back-link:hover {
+  color: #fff;
+  background-color: #E50914;
+}
+
+/* Row Layout */
+.row {
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  -ms-flex-wrap: wrap; /* IE10 */
+  flex-wrap: wrap;
+  margin: 0 -16px;
+}
+
+.col-25 {
+  -ms-flex: 25%; /* IE10 */
+  flex: 25%;
+  padding: 0 16px;
+}
+
+.col-50 {
+  -ms-flex: 50%; /* IE10 */
+  flex: 50%;
+  padding: 0 16px;
+}
+
+.col-75 {
+  -ms-flex: 75%; /* IE10 */
+  flex: 75%;
+  padding: 0 16px;
+}
+
+/* Container Styling */
+.container {
+  background-color: #1C1C1C; /* Dark grey background */
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 20px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Input Styles */
+input[type=text] {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #2A2A2A; /* Darker input background */
+  color: white;
+}
+
+input[type=text]:focus {
+  border: 1px solid #E50914; /* Red border on focus */
+  outline: none;
+}
+
+/* Label Styles */
+label {
+  margin-bottom: 10px;
+  display: block;
+  color: #fff;
+}
+
+/* Icon Container for Payment Logos */
+.icon-container {
+  margin-bottom: 20px;
+  padding: 7px 0;
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Button Styles */
+.btn {
+  background-color: #E50914; /* Red button */
+  color: white;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  width: 100%;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.btn:hover {
+  background-color: #fff;
+  color: #E50914;
+}
+
+/* Price Section */
+span.price {
+  float: right;
+  color: grey;
+}
+
+/* Responsive Styles */
+@media (max-width: 800px) {
+  .row {
+    flex-direction: column-reverse;
+  }
+
+  .col-25 {
+    margin-bottom: 20px;
+  }
+}  

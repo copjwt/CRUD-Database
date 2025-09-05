@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Feedback Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .admin-button {
+            display: inline-block;
+            background-color: #6b3d2e;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 20px 0;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .admin-button:hover {
+            background-color: #5a3326;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .cancel-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #6b3d2e;
+            font-size: 16px;
+        }
+
+        .cancel-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'admin_feedback' admin.adminID %}" class="admin-button">Back to Feedback Management</a>
+
+    <div class="container">
+        <h1>Edit Feedback Status</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="status">Feedback Status:</label>
+                <select name="status" id="status">
+                    <option value="Pending" {% if feedback.feedback_status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="Resolved" {% if feedback.feedback_status == "Resolved" %}selected{% endif %}>Resolved</option>
+                    <option value="Rejected" {% if feedback.feedback_status == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn-success">Save Changes</button>
+            <a href="{% url 'admin_feedback' admin.adminID %}" class="cancel-link">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

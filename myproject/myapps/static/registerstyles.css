@@ -1,0 +1,186 @@
+.registerpage {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background-color: #000;
+    display: flex;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.secondpage {
+    display: flex;
+}
+
+.left-section {
+    max-height: 10%;
+    width: 30%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.header {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+img.logoforsecondpage {
+    width: 30px;
+    height: 30px;
+}
+
+.register-form label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1rem;
+    width: 650px;
+    font-weight: bolder;
+}
+
+.register-form input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #2c2c2c;
+    color: #fff;
+}
+
+.name-section {
+    display: flex;
+    gap: 27px;
+}
+
+.name-section div {
+    width: 45%;
+}
+
+#first-name{
+    border-style: solid;
+    border-width: 3px;
+    border-color: white;
+    border-radius: 50px;
+    background-color: #130909;
+}
+
+#last-name{
+    border-style: solid;
+    border-width: 3px;
+    border-color: white;
+    border-radius: 50px;
+    background-color: #130909;
+}
+
+#phone{
+    width: 380px;
+    height: auto;
+    border-style: solid;
+    border-width: 3px;
+    border-color: white;
+    border-radius: 50px;
+    background-color: #130909;
+}
+
+#birth-date{
+    width: 380px;
+    height: auto;
+    border-style: solid;
+    border-width: 3px;
+    border-color: white;
+    border-radius: 50px;
+    background-color: #130909;
+}
+
+#password{
+    width: 380px;
+    height: auto;
+    border-style: solid;
+    border-width: 3px;
+    border-color: white;
+    border-radius: 50px;
+    background-color: #130909;
+}
+
+#email{
+    width: 380px;
+    height: auto;
+    border-style: solid;
+    border-width: 3px;
+    border-color: white;
+    border-radius: 50px;
+    background-color: #130909;
+}
+
+.checkbox-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+input[type="checkbox" i] {
+    background-color: initial;
+    cursor: default;
+    appearance: auto;
+    box-sizing: border-box;
+    margin: 0px;
+    padding: initial;
+    border: initial;
+}
+
+.register-button {
+    width: 70%;
+    margin-left: 50px;
+    text-align: center;
+    padding: 15px;
+    background-color: black;
+    border-style: solid;
+    border-width: 4px;
+    border-color: white;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background-color: white;
+    color: black;
+}
+
+.workout-image{
+    position: absolute;
+    width: 55%;
+    height: 80%;
+    margin: 60px 0px;
+    right: 0%;
+}
+
+.backbutton {
+    position: absolute;
+    top: 12px;
+    left: 22px;
+    background-color: white;
+    color: black;
+    border-style: solid;
+    border-color: #ffffff;
+    font-size: 2.2rem;
+    cursor: pointer;
+    height: 10px;
+    width: 10px;
+    padding: 25px 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.backbutton:hover {
+    background-color: black;
+    color: white;
+}

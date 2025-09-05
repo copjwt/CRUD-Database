@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'firstpagestyles.css' %}">
+    <title>Fitness Planner</title>
+</head>
+<body>
+    <!-- First Page Section -->
+    <section class="firstpage">
+        <div class="navbar">
+            <img src="{% static 'images/Dumbbell.png' %}" alt="Logo" class="logo">
+            <div class="toprightoffirstpage">
+                <button onclick="location.href='login'">Log In</button>
+                <button onclick="location.href='register'">Sign Up</button>
+            </div>
+        </div>
+        <div class="detailsoffirstpage">
+            <div class="text-section">
+                <h1>CREATE <br>
+                    THE BEST <br>
+                    VERSION <br>
+                    OF YOURSELF.
+                </h1>
+            </div>
+            <img src="{% static 'images/1stpage.png' %}" alt="Fitness" class="picoffirstpage">
+        </div>
+    </section>
+
+    <!-- Advertisement Section -->
+    <section class="ad-section">
+        <h1>Our Fitness Programs</h1>
+        <div class="ad-container">
+            <div class="ad-box">
+                <h2>Zumba</h2>
+                <p>Get your heart pumping with this high-energy, dance-inspired workout. Zumba combines Latin-inspired moves with upbeat music to create a fun and effective cardio session. Burn calories while improving coordination and stamina!</p>
+            </div>
+            <div class="ad-box">
+                <h2>Boxing</h2>
+                <p>Channel your inner fighter with our boxing classes! Develop strength, speed, and agility while learning self-defense techniques. These sessions offer a full-body workout and are perfect for releasing stress and building confidence.</p>
+            </div>
+            <div class="ad-box">
+                <h2>Pilates</h2>
+                <p>Enhance your posture and core strength with Pilates. This low-impact exercise focuses on controlled movements to improve flexibility, balance, and overall body alignment. Suitable for beginners and seasoned athletes alike.</p>
+            </div>
+            <div class="ad-box">
+                <h2>Yoga</h2>
+                <p>Find your inner peace with our yoga classes. Strengthen your body and calm your mind through poses and breathing exercises. Yoga promotes relaxation, improves flexibility, and helps reduce stress levels.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>

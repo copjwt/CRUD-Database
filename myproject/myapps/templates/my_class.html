@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP-MY CLASS</title>
+    <link rel="stylesheet" href="{% static 'myclassstyles.css' %}">
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="{% url 'main' user.userID %}" class="backbutton">←</a>
+
+    <!-- Header Section -->
+    <div class="pink">
+        <img src="{% static 'images/Dumbbell.png' %}" alt="Logo">
+        <h1>YOUR CLASS</h1>
+    </div>
+
+    <!-- Class Details Table -->
+    <div class="green">
+        <!-- Table Header -->
+        <div class="row header">
+            <div class="column">CLASS</div>
+            <div class="column">DATE</div>
+            <div class="column">TIME START</div>
+            <div class="column">TIME END</div>
+            <div class="column">ClassQR</div>
+        </div>
+
+        <!-- Table Rows -->
+        {% for booking in booked_classes %}
+        <div class="row">
+            <div class="column">{{ booking.classID.class_name }}</div>
+            <div class="column">{{ booking.classID.class_date }}</div>
+            <div class="column">{{ booking.classID.class_time_start|date:"H:i" }}</div>
+            <div class="column">{{ booking.classID.class_time_end|date:"H:i" }}</div>
+            <div class="column">
+                <img src="{{ booking.classID.class_QR.url }}" alt="QR Code" class="qr-image">
+            </div>
+        </div>
+        {% empty %}
+        <!-- No Classes Message -->
+        <div class="row">
+            <div class="column" colspan="5">No classes booked yet.</div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

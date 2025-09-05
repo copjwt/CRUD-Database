@@ -1,0 +1,138 @@
+.registerpage {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background-color: #000;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Back to Main Button */
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.2rem;
+    color: #E50914; /* Bright red for prominence */
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid #E50914; /* Add a border */
+    border-radius: 5px;
+    background-color: transparent;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: #E50914; /* Invert colors on hover */
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Layout for the second page */
+.secondpage {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+/* Left Section Styling */
+.left-section {
+    width: 40%; /* Slightly increase the size */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    max-width: 150px;
+}
+
+/* Form Styles */
+.register-form {
+    margin-top: 20px;
+}
+
+.register-form label {
+    font-size: 1.2rem; /* Increase font size */
+    margin-bottom: 10px;
+    display: block;
+}
+
+.info-group {
+    margin-bottom: 15px;
+}
+
+.name-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.name-section div {
+    flex: 1;
+}
+
+/* Divider Line */
+.divider {
+    width: 100%;
+    border: none;
+    border-top: 2px solid #E50914; /* Add boldness */
+    margin: 30px 0;
+}
+
+/* Subscription Section */
+.subscription-section label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #fff;
+}
+
+/* Image Styling */
+.workout-image {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50%;
+    height: auto;
+    max-height: 80%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .secondpage {
+        flex-direction: column;
+    }
+
+    .left-section {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .workout-image {
+        width: 80%;
+        height: auto;
+        position: static;
+        margin: 20px auto;
+        transform: none;
+    }
+
+    .back-link {
+        top: 10px;
+        left: 10px;
+        font-size: 1rem;
+    }
+}

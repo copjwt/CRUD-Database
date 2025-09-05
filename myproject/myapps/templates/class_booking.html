@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FP-BOOKING</title>
+  <link rel="stylesheet" href="{% static 'bookingstyles.css' %}">
+  <script>
+    // Ensure that the selected date is not in the past
+    function validateDate(input) {
+      const today = new Date().toISOString().split("T")[0];
+      if (input.value < today) {
+        alert("You cannot book classes for past dates.");
+        input.value = today;
+      }
+    }
+
+    // Dynamically reload the page with the selected date
+    function updateDate() {
+      const selectedDate = document.getElementById("booking-date").value;
+      window.location.href = `?date=${selectedDate}`;
+    }
+  </script>
+</head>
+<body>
+  <a href="{% url 'main' user.userID %}" class="back-link">Back to Main</a> <!-- Button moved outside -->
+  <div class="booking"> 
+    <div class="left-section">
+      <div class="logo">
+        <img src="{% static 'images/Dumbbell.png' %}" alt="Fitness Planner Logo">
+      </div>
+      <h1>CLASS<br>OF<br>THE<br>DAY</h1>
+    </div>
+
+    <div class="right-section">
+      <div class="wordinbookingpage">
+        <img src="{% static 'images/wordinbookingpage.png' %}" alt="wordinbookingpage">
+      </div>
+      
+      <!-- Date Picker -->
+      <div>
+        <label for="booking-date">Select a Date:</label>
+        <input type="date" id="booking-date" name="date" 
+               value="{{ selected_date }}" 
+               min="{{ date.today }}" 
+               onchange="validateDate(this); updateDate();">
+      </div>
+
+      <!-- List of Classes for the Selected Date -->
+      {% for class in today_classes %}
+      <div class="firstred">
+        <div class="firstgreen">
+          <div class="firstyellow">
+            <p>{{ class.class_name }}: </p>
+          </div>
+          <div class="firstblue">
+            <span>{{ class.class_registered_participant }}/{{ class.class_max_participant }}</span>
+            <!-- <button class="action-btn" onclick="confirmBooking('{{ class.classID }}', '{{ user.userID }}')">>>></button> -->
+            <button 
+            class="action-btn" 
+            onclick="confirmBooking('{{ class.classID }}', '{{ user.userID }}')">>>>
+          </button>
+          
+          <script>
+            function confirmBooking(classID, userID) {
+              const confirmation = confirm("Do you want to book this class?");
+              if (confirmation) {
+                // Redirect to the booking URL
+                window.location.href = `/book_class/${userID}/${classID}/`;
+              }
+            }
+          </script>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No classes available for the selected date.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

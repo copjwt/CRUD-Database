@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Planner (FP) - Payment</title>
+    <link rel="stylesheet" href="{% static 'paymentstyle.css' %}">
+    <script>
+        // Confirmation dialog function
+        function confirmSubmission(event) {
+            const confirmation = confirm("Are you sure you want to proceed with this payment?");
+            if (!confirmation) {
+                event.preventDefault(); // Prevent form submission if the user cancels
+            }
+        }
+    </script>
+</head>
+
+<body class="payment_form">
+    <div class="row">
+        <div class="col-75">
+            <div class="container">
+                <form method="post" action="{% url 'payment' user.userID %}" onsubmit="confirmSubmission(event)">
+                    {% csrf_token %}
+                    <a href="{% url 'main' user.userID %}" class="btn btn-danger">Back to Main</a>
+                    <h1 style="text-align: center;">Payment Information</h3>
+                    <label for="fname" style="text-align: center;">Accepted Cards</label>
+                    <div class="icon-container">
+                        <i class="fa fa-cc-visa" style="color:navy;"></i>
+                        <i class="fa fa-cc-mastercard" style="color:red;"></i>
+                        <i class="fa fa-cc-amex" style="color:blue;"></i>
+                        <i class="fa fa-cc-discover" style="color:orange;"></i>
+                    </div>
+                    <label for="cname">Name on Card</label>
+                    <input type="text" id="cname" name="cardname" placeholder="Prayuth Chan" required>
+                    <label for="ccnum">Credit Card Number</label>
+                    <input type="text" id="ccnum" name="cardnumber" placeholder="xxxx-xxxx-xxxx-xxxx" required>
+                    <label for="expmonth">Exp Month</label>
+                    <input type="text" id="expmonth" name="expmonth" placeholder="January" required>
+                    <div class="row">
+                        <div class="col-50">
+                            <label for="expyear">Exp Year</label>
+                            <input type="text" id="expyear" name="expyear" placeholder="2024" required>
+                        </div>
+                        <div class="col-50">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="xxx" required>
+                        </div>
+                    </div>
+                    <input type="submit" value="PAY" class="btn">
+                </form>
+            </div>
+        </div>
+
+        <div class="col-25">
+            <div class="container">
+                <h4>Enjoy your fitness plan!
+                    <span class="price" style="color:black">
+                        <i class="fa fa-shopping-cart"></i>
+                    </span>
+                </h4>
+                <hr>
+                <p>Total <span class="price" style="color:grey"><b>$30</b></span></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

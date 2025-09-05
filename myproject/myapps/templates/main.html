@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {%load static%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Planner(FP)</title>
+    <link rel="stylesheet" href="{% static 'mainpagestyles.css' %}"> 
+
+    <!-- กุเพิ่ม css: mainpagstle เอามาใช้กับหน้านี้นะ -->
+</head>
+<body class="firstpage">
+    <!-- ยังไม่สร้าง classtopleftoffirstpage นะ -->
+    <div class="topofpage">
+        <div class="topleftoffirstpage">
+            <a href="{% url 'personal_information' user.userID %}" class="btn btn-waring">Personal Information</a>
+            <a href="{% url 'my_class' user.userID %}" class="btn btn-waring">My Class</a>
+            <a href="{% url 'payment' user.userID %}" class="btn btn-waring">Payment</a>
+            <a href="{% url 'feedback' user.userID %}" class="btn btn-waring">Feedback</a>
+            <a href="/" class="btn btn-waring">Logout</a>
+        </div>
+        <div class="toprightoffirstpage">
+            <div>
+                <h1>Welcome, {{ user.user_first_name }}!</h1>
+            </div>
+            <div>
+                <h1>Status: 
+                    {% if entrypass %}
+                        {{ entrypass.entrypass_status }}
+                    {% else %}
+                        No EntryPass Found
+                    {% endif %}
+                </h1>
+            </div>
+        </div>
+    </div>
+    <div class="detailsoffirstpage">
+        <img src="{% static 'images/Dumbbell.png' %}" alt="Dumbbell" class="dumbbellpicfirstpage">
+        <h2>CREATE <br>
+            THE BEST <br>
+            VERSION <br>
+            OF  YOURSELF. <br>
+        </h2>
+        {% if entrypass %}
+            <a href="{% url 'entry_pass' user.userID %}" class="btn btn-waring">Entry PASS</a>
+            <a href="{% url 'class_booking' user.userID %}" class="btn btn-waring">Class BOOKING</a>
+        {% else %}
+            <p>You need to subscribe to access these features.</p>
+        {% endif %}
+        <img src="{% static 'images/1stpage.png' %}" alt="1stpage" class="picoffirstpage">
+    </div>
+</body>
+</html>
